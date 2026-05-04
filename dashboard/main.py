@@ -12,18 +12,14 @@ Open http://localhost:8080 after starting all three processes.
 
 import asyncio
 import json
-import os
 from datetime import datetime, timezone
 from typing import Any, AsyncGenerator
 
-from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, StreamingResponse
 
-load_dotenv()
-
-SERVICE_URL: str = os.environ.get("SERVICE_URL", "http://localhost:8000")
+SERVICE_URL: str = "http://localhost:8000"
 
 app = FastAPI(title="Tempo MPP Dashboard")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
